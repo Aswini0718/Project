@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeAccount Detection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🛡 FakeAccount</h2>
+        <p class="logo-text">Detection System</p>
+
+        <nav>
+            <a href="#home">⌂ Dashboard</a>
+            <a href="accountHistory">◷ Analysis History</a>
+            <a href="#about">ⓘ About Project</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="shield">🕵️</div>
+            <p>Be Aware...<br>Stay Safe Online!</p>
+        </div>
+    </div>
+
+    <main class="main-content" id="home">
+
+        <header>
+            <div>
+                <h1>Fake Social Media Account</h1>
+                <h1 class="highlight">Detection System</h1>
+                <p>Analyze • Identify • Stay Safe</p>
+                <p class="description">
+                    Identify suspicious social media accounts
+                    using account activity and profile details.
+                </p>
+            </div>
+        </header>
+
+        <section class="dashboard">
+
+            <!-- Account Analysis Form -->
+            <div class="card analysis-card">
+                <h2>🔍 Account Analysis</h2>
+                <p>Enter the account details to check its authenticity.</p>
+
+               <form id="accountForm" action="detectAccount" method="post">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username"
+                                placeholder="Enter username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="followers">Followers</label>
+                            <input type="number" id="followers" name="followers"
+                                placeholder="e.g. 1200" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="following">Following</label>
+                            <input type="number" id="following" name="following"
+                                placeholder="e.g. 800" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="posts">Total Posts</label>
+                            <input type="number" id="posts" name="totalPosts"
+       placeholder="e.g. 250" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Account Age (Days)</label>
+                            <input type="number" id="age" name="accountAge"
+                                placeholder="e.g. 365" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profilePicture">Profile Picture</label>
+                            <select id="profilePicture" name="profilePicture">
+                                <option value="true">Available</option>
+                                <option value="false">Not Available</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="analyze-btn">
+                        🔍 Analyze Account
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- Detection Result -->
+            <div class="card result-card">
+                <h2>🛡 Detection Result</h2>
+
+                <div class="score-circle">
+                    <span id="score">--</span>
+                    <small>Suspicious Score</small>
+                </div>
+
+                <div id="status" class="status">
+                    Waiting for Analysis
+                </div>
+
+                <p id="resultMessage" class="result-message">
+                    Enter account details and click Analyze Account.
+                </p>
+
+                <div class="indicators">
+                    <h3>Key Indicators</h3>
+                    <ul id="indicatorsList">
+                        <li>Account age</li>
+                        <li>Post activity</li>
+                        <li>Followers and following ratio</li>
+                        <li>Profile picture availability</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Analysis History -->
+        <section class="card history-card" id="history">
+            <h2>◷ Analysis History</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="3">No accounts analyzed yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- About Project -->
+        <section class="card about-card" id="about">
+            <h2>ⓘ About This Project</h2>
+
+            <p>
+                The Fake Social Media Account Detection System
+                analyzes social media account details such as
+                followers, following, total posts, account age
+                and profile picture availability.
+            </p>
+
+            <p>
+                It uses Java-based rule analysis to identify
+                potentially suspicious accounts and stores
+                account details in a MySQL database.
+            </p>
+        </section>
+
+        <footer>
+            <p>Fake Social Media Account Detection System</p>
+            <p>Analyze • Identify • Stay Safe Online</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
