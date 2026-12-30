@@ -21,4 +21,4 @@ Java, JSP, Servlets, JDBC, MySQL, HTML, CSS, JavaScript
 ## Author
 Aswini K
 
-**Code:** [https://github.com/Aswini0718/fake-account-detection](https://aswini0718.github.io/Project/)
+
